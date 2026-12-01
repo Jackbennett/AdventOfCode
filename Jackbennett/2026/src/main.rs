@@ -1,1 +1,1 @@
-yaah::aoc_main! { 2026 }
+yaah::aoc_main! { aoc2026 }
