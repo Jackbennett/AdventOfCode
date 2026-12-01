@@ -1,0 +1,70 @@
+# Advent of Code 2026
+
+Go solutions using only the standard library. Install Go 1.21 or newer.
+Run commands from this directory.
+
+## Shared runner
+
+```powershell
+go test ./...
+go run . -h
+go run . -day 1 -part 1 -input .\inputs\day01.txt
+go run . -day 1 -part 2 -input .\inputs\day01.txt
+```
+
+Omit `-input` (or use `-input -`) to read standard input. Part 1 is the
+default. Successful runs print only the answer; failures exit nonzero.
+Both parts of Day 1 are registered.
+Personal inputs belong in `inputs`, which is ignored by Git.
+
+## Reusable helpers
+
+- `internal/input.Integers` parses whitespace-separated signed 64-bit integers,
+  including Windows line endings, and reports invalid values.
+- `internal/frequency.MostCommon` and `LeastCommon` select any number of the
+  most or least frequent distinct comparable values present in the input.
+  They reject insufficient distinct values and ties at the selection cutoff
+  rather than choosing an arbitrary answer.
+
+Day 1 multiplies the three selected IDs using an arbitrary-precision integer.
+
+## Adding a day: example first
+
+1. Create a `day01` package in a `day01` directory.
+2. Write `day01/day01_test.go` using the puzzle's example input and expected
+   answer. Call `Part1(example)` directly and check both its error and answer.
+   Store short examples as string constants in tests, or larger examples
+   in `day01/testdata`.
+3. Implement `Part1` in `day01/day01.go` with this signature:
+
+   ```go
+   func Part1(input string) (string, error)
+   ```
+
+   First get the example test passing:
+
+   ```powershell
+   go test ./day01
+   ```
+
+4. Import `"aoc2026/day01"` in `main.go`, and register the solver in `days`:
+
+   ```go
+   var days = map[int]runner.Puzzle{
+       1: {Part1: day01.Part1},
+   }
+   ```
+
+5. Run part 1 on the real input. When part 2 is available, repeat the
+   example-test-first workflow for `Part2` and add `Part2: day01.Part2`
+   to that day's registration.
+
+Keep parsing and calculation in small functions independent of file access
+and printing. The runner loads input once and passes its contents unchanged
+to the chosen part, so each puzzle controls whitespace handling. Return
+parsing errors rather than ignoring them. Convert numeric answers with
+`strconv.Itoa` or `strconv.FormatInt`.
+
+Reuse the existing helpers where appropriate. Keep new helpers focused on
+the current puzzle, moving general-purpose operations into `internal`
+packages when useful rather than building speculative utilities.
