@@ -1,0 +1,23 @@
+[package]
+name = "aoc2026"
+version = "0.1.0"
+authors = ["Jackbennett <code@jackben.net>"]
+edition = "2021"
+repository = "https://github.com/username/2026"
+license = "MIT/Apache-2.0"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[dependencies]
+yaah = "0.2.2"
+clap = { version = "4.0", features = ["derive"] }
+
+criterion = "0.4"
+winnow = "1.0.5"
+
+[[bench]]
+name = "aoc-bench"
+harness = false
+
+[lints.cargo]
+unused_dependencies = "allow"
