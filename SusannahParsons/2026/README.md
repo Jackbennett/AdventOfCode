@@ -10,12 +10,22 @@ go test ./...
 go run . -h
 go run . -day 1 -part 1 -input .\inputs\day01.txt
 go run . -day 1 -part 2 -input .\inputs\day01.txt
+go run . -day 2 -part 1 -input .\inputs\day02.txt
+go run . -day 2 -part 2 -input .\inputs\day02.txt
 ```
 
 Omit `-input` (or use `-input -`) to read standard input. Part 1 is the
 default. Successful runs print only the answer; failures exit nonzero.
-Both parts of Day 1 are registered.
+Both parts of Days 1 and 2 are registered.
 Personal inputs belong in `inputs`, which is ignored by Git.
+
+Day 2 computes forward distances around the repeating `roygbv` cycle using
+modular arithmetic, including a full cycle for consecutive matching colors.
+It accepts surrounding whitespace but rejects empty programs and invalid
+instructions. Part 2 counts the remaining colors and greedily chooses the
+furthest available color, consuming repeated copies together as full cycles.
+Both parts run in linear time with constant extra space.
+Run `go test ./day02` to check both parts' supplied examples and boundary cases.
 
 ## Reusable helpers
 
