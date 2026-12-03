@@ -12,11 +12,13 @@ go run . -day 1 -part 1 -input .\inputs\day01.txt
 go run . -day 1 -part 2 -input .\inputs\day01.txt
 go run . -day 2 -part 1 -input .\inputs\day02.txt
 go run . -day 2 -part 2 -input .\inputs\day02.txt
+go run . -day 3 -part 1 -input .\inputs\day03.txt
+go run . -day 3 -part 2 -input .\inputs\day03.txt
 ```
 
 Omit `-input` (or use `-input -`) to read standard input. Part 1 is the
 default. Successful runs print only the answer; failures exit nonzero.
-Both parts of Days 1 and 2 are registered.
+Both parts of Days 1, 2, and 3 are registered.
 Personal inputs belong in `inputs`, which is ignored by Git.
 
 Day 2 computes forward distances around the repeating `roygbv` cycle using
@@ -26,6 +28,10 @@ instructions. Part 2 counts the remaining colors and greedily chooses the
 furthest available color, consuming repeated copies together as full cycles.
 Both parts run in linear time with constant extra space.
 Run `go test ./day02` to check both parts' supplied examples and boundary cases.
+
+Day 3 counts squares with four tree corners, including rotated squares in Part
+2. It validates that the map is a nonempty rectangular grid containing only
+`#` and `.`. Run `go test ./day03` to check the supplied examples and invalid maps.
 
 ## Reusable helpers
 
