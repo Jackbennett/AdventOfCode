@@ -18,11 +18,13 @@ go run . -day 4 -part 1 -input .\inputs\day04.txt
 go run . -day 4 -part 2 -input .\inputs\day04.txt
 go run . -day 5 -part 1 -input .\inputs\day05.txt
 go run . -day 5 -part 2 -input .\inputs\day05.txt
+go run . -day 6 -part 1 -input .\inputs\day06.txt
+go run . -day 6 -part 2 -input .\inputs\day06.txt
 ```
 
 Omit `-input` (or use `-input -`) to read standard input. Part 1 is the
 default. Successful runs print only the answer; failures exit nonzero.
-Both parts of Days 1, 2, 3, 4, and 5 are registered.
+Both parts of Days 1, 2, 3, 4, 5, and 6 are registered.
 Personal inputs belong in `inputs`, which is ignored by Git.
 
 Day 2 computes forward distances around the repeating `roygbv` cycle using
@@ -46,6 +48,10 @@ Day 5 counts distinct values reachable using each available microwave button
 up to three times in Part 1, and finds all reachable values under the four-digit
 screen limit in Part 2. Run `go test ./day05` to check the examples and button
 operations.
+
+Day 6 treats the light connections as an undirected graph, finding its center
+in Part 1 and orienting its grid from three anchors in Part 2. Run
+`go test ./day06` to check the examples and invalid graphs.
 
 ## Reusable helpers
 
