@@ -22,11 +22,13 @@ go run . -day 6 -part 1 -input .\inputs\day06.txt
 go run . -day 6 -part 2 -input .\inputs\day06.txt
 go run . -day 7 -part 1 -input .\inputs\day07.txt
 go run . -day 7 -part 2 -input .\inputs\day07.txt
+go run . -day 8 -part 1 -input .\inputs\day08.txt
+go run . -day 8 -part 2 -input .\inputs\day08.txt
 ```
 
 Omit `-input` (or use `-input -`) to read standard input. Part 1 is the
 default. Successful runs print only the answer; failures exit nonzero.
-Both parts of Days 1, 2, 3, 4, 5, 6, and 7 are registered.
+Both parts of Days 1, 2, 3, 4, 5, 6, 7, and 8 are registered.
 Personal inputs belong in `inputs`, which is ignored by Git.
 
 Day 2 computes forward distances around the repeating `roygbv` cycle using
@@ -58,6 +60,11 @@ in Part 1 and orienting its grid from three anchors in Part 2. Run
 Day 7 resolves fixed, relative, and midpoint location constraints to find
 `SHOVEL` in Part 1 and `X` in Part 2. Repeated location rules are checked for
 consistency. Run `go test ./day07` to check the examples and constraint handling.
+
+Day 8 extends a seed by appending the reverse of each step's selected slice,
+then extracts the requested password range. Part 2 handles the large password
+start without constructing the full string. Run `go test ./day08` to check the
+examples and input validation.
 
 ## Reusable helpers
 
