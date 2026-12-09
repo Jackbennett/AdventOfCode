@@ -24,11 +24,13 @@ go run . -day 7 -part 1 -input .\inputs\day07.txt
 go run . -day 7 -part 2 -input .\inputs\day07.txt
 go run . -day 8 -part 1 -input .\inputs\day08.txt
 go run . -day 8 -part 2 -input .\inputs\day08.txt
+go run . -day 9 -part 1 -input .\inputs\day09.txt
+go run . -day 9 -part 2 -input .\inputs\day09.txt
 ```
 
 Omit `-input` (or use `-input -`) to read standard input. Part 1 is the
 default. Successful runs print only the answer; failures exit nonzero.
-Both parts of Days 1, 2, 3, 4, 5, 6, 7, and 8 are registered.
+Both parts of Days 1, 2, 3, 4, 5, 6, 7, 8, and 9 are registered.
 Personal inputs belong in `inputs`, which is ignored by Git.
 
 Day 2 computes forward distances around the repeating `roygbv` cycle using
@@ -65,6 +67,10 @@ Day 8 extends a seed by appending the reverse of each step's selected slice,
 then extracts the requested password range. Part 2 handles the large password
 start without constructing the full string. Run `go test ./day08` to check the
 examples and input validation.
+
+Day 9 propagates possible pipe shapes and sums known trace print times in Part
+1; Part 2 finds a single loop through all trace tiles. Run `go test ./day09` to
+check the examples and invalid boards.
 
 ## Reusable helpers
 
