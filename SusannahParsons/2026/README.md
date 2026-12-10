@@ -26,11 +26,12 @@ go run . -day 8 -part 1 -input .\inputs\day08.txt
 go run . -day 8 -part 2 -input .\inputs\day08.txt
 go run . -day 9 -part 1 -input .\inputs\day09.txt
 go run . -day 9 -part 2 -input .\inputs\day09.txt
+go run . -day 10 -part 1 -input .\inputs\day10.txt
 ```
 
 Omit `-input` (or use `-input -`) to read standard input. Part 1 is the
 default. Successful runs print only the answer; failures exit nonzero.
-Both parts of Days 1, 2, 3, 4, 5, 6, 7, 8, and 9 are registered.
+Both parts of Days 1, 2, 3, 4, 5, 6, 7, 8, 9, and 10 are registered.
 Personal inputs belong in `inputs`, which is ignored by Git.
 
 Day 2 computes forward distances around the repeating `roygbv` cycle using
@@ -71,6 +72,12 @@ examples and input validation.
 Day 9 propagates possible pipe shapes and sums known trace print times in Part
 1; Part 2 finds a single loop through all trace tiles. Run `go test ./day09` to
 check the examples and invalid boards.
+
+Day 10 finds shortest paths from robots to shelters and uses a minimum-cost
+assignment to ensure each robot reaches a different shelter in Part 1. Part 2
+searches broadcast instruction sequences over the joint robot positions. Both
+parts multiply their minimum instruction counts for all regions. Run
+`go test ./day10` to check the examples and assignment handling.
 
 ## Reusable helpers
 
