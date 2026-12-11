@@ -16,6 +16,7 @@ import (
 	"aoc2026/day08"
 	"aoc2026/day09"
 	"aoc2026/day10"
+	"aoc2026/day11"
 	"aoc2026/internal/runner"
 )
 
@@ -30,6 +31,7 @@ var days = map[int]runner.Puzzle{
 	8:  {Part1: day08.Part1, Part2: day08.Part2},
 	9:  {Part1: day09.Part1, Part2: day09.Part2},
 	10: {Part1: day10.Part1, Part2: day10.Part2},
+	11: {Part1: day11.Part1, Part2: day11.Part2},
 }
 
 func main() {

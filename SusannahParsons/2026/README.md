@@ -27,11 +27,13 @@ go run . -day 8 -part 2 -input .\inputs\day08.txt
 go run . -day 9 -part 1 -input .\inputs\day09.txt
 go run . -day 9 -part 2 -input .\inputs\day09.txt
 go run . -day 10 -part 1 -input .\inputs\day10.txt
+go run . -day 11 -part 1 -input .\inputs\day11.txt
+go run . -day 11 -part 2 -input .\inputs\day11.txt
 ```
 
 Omit `-input` (or use `-input -`) to read standard input. Part 1 is the
 default. Successful runs print only the answer; failures exit nonzero.
-Both parts of Days 1, 2, 3, 4, 5, 6, 7, 8, 9, and 10 are registered.
+Both parts of Days 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, and 11 are registered.
 Personal inputs belong in `inputs`, which is ignored by Git.
 
 Day 2 computes forward distances around the repeating `roygbv` cycle using
@@ -78,6 +80,12 @@ assignment to ensure each robot reaches a different shelter in Part 1. Part 2
 searches broadcast instruction sequences over the joint robot positions. Both
 parts multiply their minimum instruction counts for all regions. Run
 `go test ./day10` to check the examples and assignment handling.
+
+Day 11 interprets the accumulator's addition and subtraction instructions,
+applying optional comparisons before each operation in Part 1. Part 2 works
+backward from the target item number to count all possible location IDs. Both
+parts use arbitrary precision integers. Run `go test ./day11` to check the
+examples and instruction validation.
 
 ## Reusable helpers
 
